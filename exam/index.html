@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exam Portal</title>
+    <style>
+        :root {
+            --navy: #12233f;
+            --blue: #2f6fed;
+            --ink: #172033;
+            --line: #e5eaf2;
+            --paper: #f7f9fc;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: var(--paper);
+            color: var(--ink);
+            font-family: Georgia, "Times New Roman", serif;
+        }
+
+        .site-header {
+            background: #fff;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .navbar {
+            align-items: center;
+            display: flex;
+            justify-content: space-between;
+            margin: 0 auto;
+            max-width: 1180px;
+            min-height: 76px;
+            padding: 0 24px;
+        }
+
+        .brand {
+            align-items: center;
+            color: var(--navy);
+            display: inline-flex;
+            font-size: 1.35rem;
+            font-weight: 700;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .brand-mark {
+            align-items: center;
+            background: var(--blue);
+            border-radius: 8px;
+            color: #fff;
+            display: inline-flex;
+            font-family: Arial, sans-serif;
+            font-size: 0.85rem;
+            height: 34px;
+            justify-content: center;
+            width: 34px;
+        }
+
+        .nav-links {
+            align-items: center;
+            display: flex;
+            gap: 30px;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .nav-links a {
+            color: #536078;
+            font-family: Arial, sans-serif;
+            font-size: 0.92rem;
+            text-decoration: none;
+        }
+
+        .nav-links a:hover,
+        .nav-links a:focus-visible {
+            color: var(--blue);
+        }
+
+        .nav-cta {
+            background: var(--navy);
+            border-radius: 6px;
+            color: #fff !important;
+            padding: 11px 17px;
+        }
+
+        .nav-toggle {
+            background: transparent;
+            border: 1px solid var(--line);
+            border-radius: 6px;
+            color: var(--navy);
+            cursor: pointer;
+            display: none;
+            font-size: 1.25rem;
+            height: 40px;
+            width: 40px;
+        }
+
+        @media (max-width: 680px) {
+            .navbar {
+                flex-wrap: wrap;
+                padding: 14px 18px;
+            }
+
+            .nav-toggle {
+                display: block;
+            }
+
+            .nav-links {
+                display: none;
+                flex-basis: 100%;
+                flex-direction: column;
+                gap: 0;
+                padding: 12px 0 4px;
+            }
+
+            .nav-links.is-open {
+                display: flex;
+            }
+
+            .nav-links li {
+                width: 100%;
+            }
+
+            .nav-links a {
+                display: block;
+                padding: 12px 4px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <nav class="navbar" aria-label="Main navigation">
+            <a class="brand" href="#home">
+                <span class="brand-mark" aria-hidden="true">EP</span>
+                Exam Portal
+            </a>
+
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-menu" aria-label="Toggle navigation">
+                &#9776;
+            </button>
+
+            <ul class="nav-links" id="main-menu">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#exams">Servec</a></li>
+                <li><a href="#results">Contact</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a class="nav-cta" href="#contact">Contact Us</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <script>
+        const toggle = document.querySelector('.nav-toggle');
+        const menu = document.querySelector('#main-menu');
+
+        toggle.addEventListener('click', () => {
+            const isOpen = menu.classList.toggle('is-open');
+            toggle.setAttribute('aria-expanded', isOpen);
+        });
+    </script>
+</body>
+</html>
